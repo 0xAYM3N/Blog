@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @config '../tailwind.config.js';
@@ -5,15 +7,6 @@
 @plugin '@tailwindcss/typography';
 
 @custom-variant dark (&:is(.dark *));
-
-@font-face {
-  font-family: 'Qomra';
-	src: url('/fonts/9af7b8e85d1b700f77fdafd1c9f504e5.woff2') format('woff2');
-	size-adjust: 100%;
-	ascent-override: 80%;
-	descent-override: 10%;
-	line-gap-override: 0%;
-}
 
 :root {
   --background: oklch(97.5% 0.01 85);
@@ -56,7 +49,7 @@
 
 body {
   direction: rtl;
-  font-family: 'Qomra', sans-serif !important;
+	font-family: "Rubik", sans-serif;
 }
 
 mark {
