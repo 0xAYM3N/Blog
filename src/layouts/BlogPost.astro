@@ -41,9 +41,21 @@ const { frontmatter } = Astro.props
   }
 
   html #markdown code:not(pre code) {
-    border: 1px solid #fff;
+    border: 1px solid #ffffff;
     padding: 2px 6px;
     border-radius: 10px;
+  }
+
+  #markdown pre {
+    border: 3px solid #444;
+    border-radius: 1px;
+    box-shadow: none;
+    background-color: var(--main);
+  }
+
+  #markdown pre code {
+    font-size: 18px;
+    padding: 10px 0px;
   }
 
   #markdown > div > h2 {

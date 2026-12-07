@@ -11,16 +11,17 @@ export default defineConfig({
   integrations: [
     react(),
     expressiveCode({
+      frames: false,
       // themes: ['github-dark', 'github-light'],
       styleOverrides: {
         frames: {
-          editorActiveTabIndicatorTopColor: 'transparent',
-          editorActiveTabBorderColor: '#80808080',
-          editorTabBarBorderBottomColor: '#80808080',
-          tooltipSuccessBackground: 'black',
+          // editorActiveTabIndicatorTopColor: 'transparent',
+          // editorActiveTabBorderColor: '#80808080',
+          // editorTabBarBorderBottomColor: '#80808080',
+          // tooltipSuccessBackground: 'black',
         },
-        uiFontFamily: 'inherit',
-        borderColor: 'black',
+        // uiFontFamily: 'inherit',
+        // borderColor: 'black',
       },
     }),
     mdx(),
