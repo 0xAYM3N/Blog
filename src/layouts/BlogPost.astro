@@ -29,6 +29,7 @@ const { frontmatter } = Astro.props
       title={frontmatter.title}
       date={frontmatter.pubDate}
       tags={frontmatter.tags}
+      author={frontmatter.author}
     />
     <slot />
   </div>

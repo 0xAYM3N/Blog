@@ -8,29 +8,36 @@ import PostPreview from '@/components/PostPreview.astro'
 
 export async function getStaticPaths() {
   const allPosts = await getCollection('posts')
+  const allBooks = await getCollection('books')
 
   const uniqueTags = [
-    ...new Set(allPosts.map((post: Post) => post.data.tags).flat()),
+    ...new Set([
+      ...allPosts.map((post: Post) => post.data.tags).flat(),
+      ...allBooks.map((book) => book.data.tags || []).flat(),
+    ]),
   ]
 
   return uniqueTags.map((tag: string) => {
     const filteredPosts = allPosts.filter((post: Post) =>
       post.data.tags.includes(tag),
     )
+    const filteredBooks = allBooks.filter((book) =>
+      (book.data.tags || []).includes(tag),
+    )
     return {
       params: { tag },
-      props: { posts: filteredPosts },
+      props: { posts: filteredPosts, books: filteredBooks },
     }
   })
 }
 
 const { tag } = Astro.params
-const { posts } = Astro.props
+const { posts, books = [] } = Astro.props
 ---
 
 <Base meta={{ title: 'المقالات التي تحمل تصنيف ' + tag }}>
   <h2 class="font-heading w500:text-lg mb-10 text-2xl tracking-wide">
-    المقالات التي تحمل تصنيف <span class="text-foreground">#{tag}</span>
+    المحتوى الذي يحمل تصنيف <span class="text-foreground">#{tag}</span>
   </h2>
   <div class="w700:grid-cols-1 grid grid-cols-2 gap-5">
     {
@@ -41,6 +48,17 @@ const { posts } = Astro.props
           title={post.data.title}
           description={post.data.description}
           pubDate={post.data.pubDate}
+        />
+      ))
+    }
+    {
+      books.map((book) => (
+        <PostPreview
+          thumbnail={book.data.thumbnail}
+          url={'/books/' + book.slug}
+          title={book.data.title}
+          description={book.data.author}
+          pubDate={book.data.pubDate}
         />
       ))
     }
